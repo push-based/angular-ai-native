@@ -1,0 +1,7 @@
+allowBuilds:
+  nx: true
+  '@swc/core': true
+  esbuild: true
+  lmdb: false
+  msgpackr-extract: false
+  '@parcel/watcher': false

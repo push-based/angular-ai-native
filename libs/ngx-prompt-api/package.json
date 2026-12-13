@@ -1,0 +1,27 @@
+{
+  "name": "ngx-prompt-api",
+  "version": "0.0.1",
+  "description": "Angular wrapper for the browser's built-in Prompt API (LanguageModel): signals, streaming resources and typed JSON output.",
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "prompt-api",
+    "languagemodel",
+    "built-in-ai",
+    "gemini-nano",
+    "signals"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/push-based/angular-ai-native.git",
+    "directory": "libs/ngx-prompt-api"
+  },
+  "peerDependencies": {
+    "@angular/core": "^22.2.0"
+  },
+  "dependencies": {
+    "@types/dom-chromium-ai": "^0.0.18",
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

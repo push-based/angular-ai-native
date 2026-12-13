@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light dark;
+  --fg: light-dark(#18181b, #f4f4f5);
+  --bg: light-dark(#ffffff, #0f0f12);
+  --surface: light-dark(#f4f4f5, #1c1c22);
+  --border: light-dark(#e4e4e7, #2a2a33);
+  --muted: light-dark(#71717a, #a1a1aa);
+  --accent: light-dark(#7c3aed, #a78bfa);
+  --on-accent: light-dark(#ffffff, #0f0f12);
+  --ok: #16a34a;
+  --warn: #d97706;
+  --bad: #dc2626;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+}
+body {
+  margin: 0;
+}
+h1 {
+  margin: 1.5rem 0 0.25rem;
+}
+.lead {
+  color: var(--muted);
+  margin-top: 0;
+}
+code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+}
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+button.secondary {
+  background: var(--surface);
+  color: var(--fg);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+input,
+textarea {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--fg);
+  box-sizing: border-box;
+}

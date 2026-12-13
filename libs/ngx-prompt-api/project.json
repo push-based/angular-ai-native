@@ -1,0 +1,57 @@
+{
+  "name": "ngx-prompt-api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/ngx-prompt-api/src",
+  "prefix": "npa",
+  "projectType": "library",
+  "release": {
+    "version": {
+      "manifestRootsToUpdate": ["dist/{projectRoot}"],
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk"
+    }
+  },
+  "tags": [],
+  "targets": {
+    "package": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/ngx-prompt-api/ng-package.json",
+        "tsConfig": "libs/ngx-prompt-api/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/ngx-prompt-api/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["package"],
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "{workspaceRoot}/tools/add-type-reference.mjs"
+      ],
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "options": {
+        "command": "node tools/add-type-reference.mjs dist/libs/ngx-prompt-api/types/ngx-prompt-api.d.ts dom-chromium-ai"
+      }
+    },
+    "nx-release-publish": {
+      "options": {
+        "packageRoot": "dist/{projectRoot}"
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
